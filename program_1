@@ -1,0 +1,43 @@
+import numpy as np
+
+# --- Create Vector ---
+n = int(input("Enter the number of elements in the vector: "))
+vector_elements = []
+
+print("Enter the elements of the vector (real or complex, e.g., 2+3j):")
+for i in range(n):
+    val = complex(input(f"Element {i+1}: "))
+    vector_elements.append([val])  # column vector
+
+v = np.array(vector_elements)
+
+# --- Create Matrix ---
+rows = int(input("\nEnter number of rows in the matrix: "))
+cols = int(input("Enter number of columns in the matrix: "))
+matrix_elements = []
+
+print("Enter the elements of the matrix row by row (real or complex, e.g., 2-3j):")
+for i in range(rows):
+    row = []
+    for j in range(cols):
+        val = complex(input(f"Element ({i+1},{j+1}): "))
+        row.append(val)
+    matrix_elements.append(row)
+
+A = np.array(matrix_elements)
+
+# --- Calculations ---
+v_T = v.T
+A_T = A.T
+v_H = np.conjugate(v.T)
+A_H = np.conjugate(A.T)
+
+# --- Display Results ---
+print("\n===== RESULTS =====")
+print("Original Vector:\n", v)
+print("Transpose of Vector:\n", v_T)
+print("Conjugate Transpose of Vector:\n", v_H)
+
+print("\nOriginal Matrix:\n", A)
+print("Transpose of Matrix:\n", A_T)
+print("Conjugate Transpose of Matrix:\n", A_H)
